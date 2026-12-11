@@ -1,0 +1,567 @@
+<style>
+.hero {
+  background: #ffffff;
+  padding: 48px 0;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #da2128;
+  margin: 0;
+}
+
+.hero-heading {
+  /* Fluid on mobile/tablet so the title fills the width and balances the
+     full-width search bar; caps at the 48px tablet size around ~505px. */
+  font-size: clamp(2.25rem, 9.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #1d1d1b;
+  margin: 0;
+}
+
+.hero-search {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-search-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #6b6b6a;
+  margin: 0;
+}
+
+.hero-search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f7f7f7;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 12px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.hero-search-field:hover {
+  border-color: #c6c6c6;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hero-search-input {
+  flex: 1;
+  min-width: 0;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #6b6b6a;
+}
+
+/* Nuances on top of the global .btn — see header.css.
+   The search button markup must use class="btn hero-search-btn". */
+.hero-search-btn {
+  flex-shrink: 0;
+}
+
+/* Darken when hovering anywhere on the search field */
+.hero-search-field:hover .hero-search-btn {
+  background-color: #96161a;
+}
+
+.hero-popular {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-popular-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #6b6b6a;
+  margin: 0;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+a.hero-chip,
+a.hero-chip:link,
+a.hero-chip:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.6px;
+  color: #1d1d1b;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+a.hero-chip:hover,
+a.hero-chip:focus {
+  border-color: #da2128;
+  color: #1d1d1b;
+  text-decoration: none !important;
+}
+
+.hero-illustration {
+  width: 100%;
+  max-width: 400px;
+}
+
+.hero-illustration img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media screen and (min-width: 767px) {
+  .hero {
+    padding: 56px 0;
+  }
+
+  .hero-heading {
+    font-size: 48px;
+    letter-spacing: -2.4px;
+  }
+}
+
+@media screen and (min-width: 991px) {
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero-inner {
+    flex-direction: column;
+    padding: 0;
+    gap: 24px;
+  }
+
+  .hero-content {
+    gap: 16px;
+  }
+
+  .hero-heading {
+    font-size: 64px;
+    letter-spacing: -3.2px;
+  }
+
+  .hero-illustration {
+    flex-shrink: 0;
+    width: auto;
+    max-width: 490px;
+  }
+}
+
+/* ==========================================================================
+   ArcGIS Hub Search Card — styled to match Figma hero search
+   ========================================================================== */
+
+.search-card {
+  --calcite-color-border-input: transparent !important;
+  --calcite-color-focus: transparent !important;
+  --calcite-color-brand: transparent !important;
+  --calcite-color-brand-hover: transparent !important;
+  --calcite-color-brand-press: transparent !important;
+  --calcite-color-text-3: #6b6b6a !important;
+  --calcite-color-text-1: #1d1d1b !important;
+
+  background: #f7f7f7 !important;
+  border: 1px solid #dddddd !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 0;
+  box-sizing: border-box !important;
+  transition: border-color 0.15s ease;
+  overflow: hidden !important;
+}
+
+.search-card:hover {
+  border-color: #c6c6c6 !important;
+}
+
+.search-card:focus-within {
+  border-color: #da2128 !important;
+}
+
+.search-card .nav-search-auto-suggest {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  margin: 0 !important;
+  max-width: none !important;
+  display: flex !important;
+  align-items: stretch !important;
+}
+
+.search-card arcgis-hub-auto-suggest {
+  --calcite-color-foreground-1: #f7f7f7 !important;
+  width: 100% !important;
+  display: block !important;
+  flex: 1 !important;
+}
+
+.search-card calcite-input {
+  --calcite-color-foreground-1: transparent !important;
+  --calcite-color-border-input: transparent !important;
+  --calcite-color-focus: transparent !important;
+  --calcite-color-text-3: #6b6b6a !important;
+  --calcite-color-text-1: #1d1d1b !important;
+  --calcite-color-brand: transparent !important;
+  --calcite-color-brand-hover: transparent !important;
+  --calcite-color-brand-press: transparent !important;
+  --calcite-ui-focus-color: transparent !important;
+  --calcite-color-border-1: transparent !important;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  width: 100% !important;
+}
+
+/* Label above the search field ("HLEDEJTE V DATECH").
+   Must use a descendant :has() — Hub strips :has() combined with the child
+   combinator "&gt;" (see reference-hub-strips-child-combinator). Only the search
+   column contains a .search-card, so this targets it uniquely. */
+[class*='col-']:has(.search-card)::before {
+  content: 'Hledejte v datech';
+  display: block;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #6b6b6a;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   Hero section — mobile / tablet layout (&lt; 991px)
+   The platform stacks the rows in DOM order, which drops the large
+   illustration between the heading and the search box and pushes the
+   primary action far down the page. Reorder to a clean hierarchy:
+   eyebrow + heading → search → popular chips → illustration last.
+
+   IMPORTANT: ArcGIS Hub's CSS sanitizer STRIPS any :has() selector that is
+   combined with the child combinator "&gt;" (e.g. :has(.x) &gt; .y or :has(&gt; .y)).
+   Plain "&gt;" is fine; :has() with descendant combinators is fine. So every
+   :has() rule here uses descendant combinators only (see
+   reference-hub-strips-child-combinator). The hero DOM is flat — one
+   .container holding exactly three .bs-row children (row 1 = two col-sm-6
+   heading+illustration, row 2 = col-sm-12 search, row 3 = col-sm-12 chips) —
+   so descendant selectors target uniquely without over-matching.
+
+   Scoped to max-width:990px; the desktop two-column grid is in the
+   min-width:991px block below. */
+@media screen and (max-width: 990px) {
+  .layout-section:has(.search-card) .container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  /* The heading card's .hero-inner adds its own 0 24px padding on top of the
+     Hub column gutter, indenting the title 24px further than the search bar,
+     chips, and illustration. Drop it so everything shares one left edge. */
+  .layout-section:has(.search-card) .hero-inner {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    align-items: stretch !important;
+  }
+
+  /* Dissolve the heading+illustration row so its two columns become direct
+     flex children and can be ordered independently of the search/chips rows. */
+  .layout-section:has(.search-card) .bs-row:first-child {
+    display: contents !important;
+  }
+
+  .layout-section:has(.search-card) .bs-row {
+    margin: 0 !important;
+  }
+
+  .layout-section:has(.search-card) [class*='col-'] {
+    width: 100% !important;
+    float: none !important;
+  }
+
+  /* 1 — eyebrow + heading */
+  .layout-section:has(.search-card) .bs-row:first-child .col-sm-6:first-child {
+    order: 1 !important;
+  }
+
+  /* 2 — search field */
+  .layout-section:has(.search-card) .bs-row:nth-child(2) {
+    order: 2 !important;
+  }
+
+  /* 3 — popular chips */
+  .layout-section:has(.search-card) .bs-row:nth-child(3) {
+    order: 3 !important;
+  }
+
+  /* 4 — illustration, demoted below the primary action */
+  .layout-section:has(.search-card) .bs-row:first-child .col-sm-6:last-child {
+    order: 4 !important;
+    margin-top: 8px !important;
+  }
+
+  /* Scale the illustration to the panel (width:100%) and cap it at 360px, so
+     it shrinks to fit on small phones instead of overflowing/clipping. */
+  .layout-section:has(.search-card) .image-card img {
+    display: block;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* ==========================================================================
+   Illustration treatment — mobile / tablet only (&lt; 991px)
+   The 3D city was a bare cutout floating on white. On small screens give it an
+   intentional, contained presence: a soft rounded surface panel, a dual-tone
+   "data" aura (brand red blending into accent blue), and an elliptical contact
+   shadow that grounds it. overflow:hidden clips the aura to the panel so it
+   never causes horizontal scroll; vertical padding leaves room for the float.
+   On desktop the illustration stays a plain image (no panel/aura/shadow/motion)
+   — see the @media (min-width: 991px) layout block below.
+   Descendant selectors only — Hub strips "&gt;" combinators.
+   ========================================================================== */
+@media screen and (max-width: 990px) {
+  .layout-section:has(.search-card) .image-card {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 24px 18px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(158deg, #fbfbfc 0%, #f1f2f5 100%) !important;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 14px 40px -22px rgba(29, 29, 27, 0.28) !important;
+  }
+
+  .layout-section:has(.search-card) .image-card::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 128%;
+    height: 126%;
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(
+        60% 55% at 34% 28%,
+        rgba(218, 33, 40, 0.2) 0%,
+        rgba(218, 33, 40, 0) 70%
+      ),
+      radial-gradient(
+        58% 52% at 74% 68%,
+        rgba(27, 92, 158, 0.16) 0%,
+        rgba(27, 92, 158, 0) 72%
+      );
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .layout-section:has(.search-card) .image-card::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 10%;
+    width: 54%;
+    height: 24px;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse at center,
+      rgba(29, 29, 27, 0.22) 0%,
+      rgba(29, 29, 27, 0) 70%
+    );
+    filter: blur(3px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Keep the card content above the aura/shadow layers. */
+  .layout-section:has(.search-card) .card-base,
+  .layout-section:has(.search-card) .card-image-wrap {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+  }
+}
+
+/* Gentle float on the illustration — mobile/tablet only, and disabled when the
+   user prefers reduced motion. Desktop keeps the image static. */
+@media screen and (max-width: 990px) and (prefers-reduced-motion: no-preference) {
+  @keyframes heroCityFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .layout-section:has(.search-card) img.card-image {
+    animation: heroCityFloat 6s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+/* ==========================================================================
+   Hero section grid layout — search & chips sit in the left column
+   alongside the heading, illustration spans full height on the right
+   ========================================================================== */
+
+@media screen and (min-width: 991px) {
+  .layout-section:has(.search-card) {
+    padding: 48px 0 !important;
+  }
+
+  /* Two-column grid: heading + search + chips stack in the left column,
+     illustration spans the full height of the right column.
+     Descendant selectors only — Hub strips :has() combined with "&gt;". The hero
+     DOM is flat (one .container → three .bs-row → cols), so :first-child /
+     :nth-child target the rows and columns uniquely without over-matching. */
+  .layout-section:has(.search-card) .container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    align-items: start;
+    gap: 0 48px !important;
+  }
+
+  /* Dissolve row 1 so heading + illustration become independent grid items. */
+  .layout-section:has(.search-card) .bs-row:first-child {
+    display: contents !important;
+  }
+
+  .layout-section:has(.search-card) .bs-row:first-child .col-sm-6 {
+    width: auto !important;
+    float: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* heading → top of left column */
+  .layout-section:has(.search-card) .bs-row:first-child .col-sm-6:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* illustration → right column, spanning all rows */
+  .layout-section:has(.search-card) .bs-row:first-child .col-sm-6:last-child {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .layout-section:has(.search-card) .image-card,
+  .layout-section:has(.search-card) .image-card .card-base,
+  .layout-section:has(.search-card) .image-card .card-image-wrap {
+    width: 100% !important;
+  }
+
+  .layout-section:has(.search-card) .image-card img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+
+  /* search → left column, row 2 */
+  .layout-section:has(.search-card) .bs-row:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0 !important;
+    padding-top: 29px;
+  }
+
+  .layout-section:has(.search-card) .bs-row:nth-child(2) [class*='col-'] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    float: none !important;
+  }
+
+  /* chips → left column, row 3 */
+  .layout-section:has(.search-card) .bs-row:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 !important;
+    padding-top: 24px;
+  }
+
+  .layout-section:has(.search-card) .bs-row:nth-child(3) [class*='col-'] {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    float: none !important;
+  }
+}
+</style>
+
+<section class="hero" aria-label="Uvod">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Rozumějte Brnu lépe</p>
+      <h1 class="hero-heading">Veškerá data o Brně na dosah ruky.</h1>
+    </div>
+  </div>
+</section>
